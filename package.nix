@@ -24,7 +24,7 @@ let
 in
 rustPlatform.buildRustPackage {
   pname = "dfcollect";
-  version = "0.3.1";
+  version = "0.3.2";
 
   inherit src;
   sourceRoot = "dfcollect-src/dfcollect";

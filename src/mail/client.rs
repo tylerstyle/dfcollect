@@ -137,6 +137,9 @@ impl ServerCertVerifier for PinnedLeaf {
 }
 
 fn tls_config(pin: Option<&str>) -> Result<(ClientConfig, String)> {
+    // rustls 0.23.48 deprecated ring::default_provider for lacking post-quantum KX;
+    // keep ring for 0.3.x and defer a provider switch (e.g. aws-lc-rs) to a minor release.
+    #[allow(deprecated)]
     let provider = Arc::new(rustls::crypto::ring::default_provider());
     let builder = ClientConfig::builder_with_provider(provider.clone())
         .with_safe_default_protocol_versions()
