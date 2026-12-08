@@ -450,7 +450,7 @@ dependencies = [
 
 [[package]]
 name = "dfcollect"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "anyhow",
  "clap",
@@ -473,13 +473,13 @@ dependencies = [
 
 [[package]]
 name = "dfcore"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "anyhow",
  "libc",
  "serde",
  "serde_json",
- "sha2 0.10.9",
+ "sha2 0.11.3",
 ]
 
 [[package]]
